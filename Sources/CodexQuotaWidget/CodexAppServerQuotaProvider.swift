@@ -306,10 +306,11 @@ final class CodexAppServerQuotaProvider {
 
         for directory in applicationDirectories {
             for appName in appNames {
+                let appURL = directory.appendingPathComponent(appName, isDirectory: true)
+                candidates.append(appURL.appendingPathComponent("Contents/Resources/codex"))
+                candidates.append(appURL.appendingPathComponent("Contents/Resources/codex-cli/bin/codex"))
                 candidates.append(
-                    directory
-                        .appendingPathComponent(appName, isDirectory: true)
-                        .appendingPathComponent("Contents/Resources/codex")
+                    appURL.appendingPathComponent("Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex")
                 )
             }
         }
